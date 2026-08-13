@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AuditorIA Dashboard</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5f9;
+            margin: 30px;
+        }
+
+        h1 {
+            color: #1f4e79;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .kpi-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .kpi {
+            flex: 1;
+            min-width: 160px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .kpi-number {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .critical-box {
+            border-top: 5px solid red;
+        }
+
+        .high-box {
+            border-top: 5px solid orange;
+        }
+
+        .medium-box {
+            border-top: 5px solid goldenrod;
+        }
+
+        .low-box {
+            border-top: 5px solid #1e88e5;
+        }
+
+        .table-box {
+            background: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #1f4e79;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .critical {
+            color: red;
+            font-weight: bold;
+        }
+
+        .high {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .medium {
+            color: goldenrod;
+            font-weight: bold;
+        }
+
+        .low {
+            color: #1e88e5;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #1f4e79;
+        }
+
+        .section-title {
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>AuditorIA</h1>
+
+<div class="subtitle">
+    AI Security Analysis Platform
+</div>
+
+<div style="margin-bottom:20px;">
+
+    <a href="/download-report">
+
+        <button style="
+            background:#1f4e79;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            border-radius:6px;
+            cursor:pointer;
+            font-size:14px;
+        ">
+
+            📄 Generar Informe
+
+        </button>
+
+    </a>
+
+</div>
+
+<div class="kpi-container">
+
+    <div class="kpi">
+        <div class="kpi-number">{{ risk }}</div>
+        
+        <p>Riesgo Global</p>
+
+        <p>
+            Nivel:
+            <strong>
+                {{ risk_level }}
+            </strong>
+        </p>
+    </div>
+
+    <div class="kpi">
+        <div class="kpi-number">{{ alerts|length }}</div>
+        Alertas
+    </div>
+
+    <div class="kpi critical-box">
+        <div class="kpi-number">{{ critical_count }}</div>
+        Críticas
+    </div>
+
+    <div class="kpi high-box">
+        <div class="kpi-number">{{ high_count }}</div>
+        Altas
+    </div>
+
+    <div class="kpi medium-box">
+        <div class="kpi-number">{{ medium_count }}</div>
+        Medias
+    </div>
+
+    <div class="kpi low-box">
+        <div class="kpi-number">{{ low_count }}</div>
+        Bajas
+    </div>
+
+</div>
+
+<div class="table-box">
+
+<h2>Resumen Ejecutivo</h2>
+
+<table>
+
+<tr>
+    <th>Evento</th>
+    <th>Equipo</th>
+    <th>Criticidad</th>
+</tr>
+
+{% for alert in alerts %}
+
+<tr>
+
+<td>{{ alert.event }}</td>
+
+<td>{{ alert.agent }}</td>
+
+<td>
+
+{% if alert.severity == "Crítica" %}
+<span class="critical">{{ alert.severity }}</span>
+
+{% elif alert.severity == "Alta" %}
+<span class="high">{{ alert.severity }}</span>
+
+{% elif alert.severity == "Media" %}
+<span class="medium">{{ alert.severity }}</span>
+
+{% else %}
+<span class="low">{{ alert.severity }}</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<h2 class="section-title">Hallazgos Detallados</h2>
+
+{% for alert in alerts %}
+
+<div class="card">
+
+<h3>{{ alert.event }} (x{{ alert.count }})</h3>
+
+<p><strong>Equipo:</strong> {{ alert.agent }}</p>
+
+<p><strong>Criticidad:</strong> {{ alert.severity }}</p>
+
+<p><strong>Impacto:</strong> {{ alert.impact }}</p>
+
+<p><strong>Remediación:</strong> {{ alert.remediation }}</p>
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>

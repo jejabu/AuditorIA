@@ -1,0 +1,32 @@
+[
+    {
+        "agent": "DC01",
+        "event_type": "PowerShell Execution",
+        "severity": 9,
+        "description": "Encoded PowerShell command detected"
+    },
+    {
+        "agent": "DC01",
+        "event_type": "Password Spraying",
+        "severity": 8,
+        "description": "Multiple failed logins against domain users"
+    },
+    {
+        "agent": "DC01",
+        "event_type": "DCSync",
+        "severity": 10,
+        "description": "Replication privileges abused"
+    },
+    {
+        "agent": "WEB01",
+        "event_type": "SQL Injection",
+        "severity": 8,
+        "description": "Suspicious SQL payload detected"
+    },
+    {
+        "agent": "WKS01",
+        "event_type": "Failed Logon",
+        "severity": 4,
+        "description": "Multiple failed login attempts"
+    }
+]
