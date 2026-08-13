@@ -6,6 +6,9 @@ AuditorIA es un proyecto de ciberseguridad desarrollado como parte de un laborat
 
 La plataforma permite procesar eventos de seguridad, asignar niveles de riesgo, analizar su impacto y generar recomendaciones de remediación mediante una arquitectura modular en Python.
 
+
+![AuditorIA Dashboard](docs/images/2026-08-13_18-0513-08-2026.png)
+
 El proyecto incorpora un conjunto de alertas de demostración y un módulo preparado para procesar eventos reales procedentes de Wazuh.
 
 ---
