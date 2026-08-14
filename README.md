@@ -29,42 +29,7 @@ El proyecto incorpora un conjunto de alertas de demostración y un módulo prepa
 
 ## Arquitectura
 
-```text
-                    ┌─────────────────────┐
-                    │        Wazuh        │
-                    │ Eventos de seguridad│
-                    └──────────┬──────────┘
-                               │
-                               ▼
-                    ┌─────────────────────┐
-                    │  Wazuh Live Parser  │
-                    └──────────┬──────────┘
-                               │
-                               ▼
-                    ┌─────────────────────┐
-                    │    Event Mapper     │
-                    └──────────┬──────────┘
-                               │
-                               ▼
-┌─────────────────────────────────────────────────────┐
-│                     AuditorIA                       │
-│                                                     │
-│  ┌──────────────┐   ┌──────────────┐                │
-│  │ Risk Scoring │   │ AI Analyzer  │                │
-│  └──────────────┘   └──────────────┘                │
-│                                                     │
-│  ┌──────────────────┐  ┌────────────────────────┐   │
-│  │ Knowledge Base   │  │ Remediation Engine     │   │
-│  └──────────────────┘  └────────────────────────┘   │
-└──────────────────────────────┬──────────────────────┘
-                               │
-                               ▼
-                    ┌─────────────────────┐
-                    │  Dashboard / Report │
-                    └─────────────────────┘
-```
-
----
+![Arquitectura funcional de AuditorIA](docs/images/arquitectura-auditoria.png)                 
 
 ## Flujo de funcionamiento
 
